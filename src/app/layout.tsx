@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import "../styles/globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://roydontay.com";
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://roydon-portfolio.roydontay21.workers.dev"
+).trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -20,12 +22,21 @@ export const metadata: Metadata = {
     title: "Roydon Tay Kaiying",
     description:
       "NUS Data Science undergraduate shipping agent systems, machine learning models, and technical writing.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Roydon Tay Kaiying — Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Roydon Tay Kaiying",
     description:
       "NUS Data Science undergraduate shipping agent systems, machine learning models, and technical writing.",
+    images: ["/og-image.png"],
   },
 };
 

@@ -4,7 +4,9 @@ import { getPublishedPosts } from "../lib/notion";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://roydontay.com";
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://roydon-portfolio.roydontay21.workers.dev"
+  ).trim();
   const posts = await getPublishedPosts();
 
   const articleEntries: MetadataRoute.Sitemap = posts.map((post) => ({
