@@ -1,0 +1,77 @@
+name: Deploy GitHub Pages Redirect
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "github-pages/**"
+      - "public/og-image.png"
+      - "wrangler.jsonc"
+      - "src/app/layout.tsx"
+      - ".github/workflows/gh-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build GitHub Pages site
+        env:
+          OVERRIDE_URL: ${{ vars.CLOUDFLARE_SITE_URL }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            let targetUrl = (process.env.OVERRIDE_URL || "").trim();
+            if (!targetUrl) {
+              const raw = fs.readFileSync("wrangler.jsonc", "utf8")
+                .replace(/\/\*[\s\S]*?\*\//g, "")
+                .replace(/^\s*\/\/.*$/gm, "")
+                .replace(/,\s*([}\]])/g, "$1");
+              const cfg = JSON.parse(raw);
+              if (!cfg.name) throw new Error("Missing name in wrangler.jsonc");
+              targetUrl = `https://${cfg.name}.roydontay21.workers.dev/`;
+            }
+
+            fs.mkdirSync("_site", { recursive: true });
+            const html = fs.readFileSync("github-pages/index.html", "utf8")
+              .replaceAll("__TARGET_URL__", targetUrl);
+            fs.writeFileSync(path.join("_site", "index.html"), html);
+            fs.copyFileSync("github-pages/.nojekyll", path.join("_site", ".nojekyll"));
+            fs.copyFileSync("public/og-image.png", path.join("_site", "og-image.png"));
+            console.log("Built _site with target URL:", targetUrl);
+          '
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
