@@ -36,9 +36,14 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
       - name: Build GitHub Pages site
         env:
           OVERRIDE_URL: ${{ vars.CLOUDFLARE_SITE_URL }}
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           node -e '
             const fs = require("fs");
@@ -55,17 +60,17 @@ jobs:
               targetUrl = `https://${cfg.name}.roydontay21.workers.dev/`;
             }
 
+            const pagesUrl = (process.env.PAGES_URL || "https://roydontay.github.io/roydon-portfolio").trim().replace(/\/+$/, "");
+
             fs.mkdirSync("_site", { recursive: true });
             const html = fs.readFileSync("github-pages/index.html", "utf8")
-              .replaceAll("__TARGET_URL__", targetUrl);
+              .replaceAll("__TARGET_URL__", targetUrl)
+              .replaceAll("__PAGES_URL__", pagesUrl);
             fs.writeFileSync(path.join("_site", "index.html"), html);
             fs.copyFileSync("github-pages/.nojekyll", path.join("_site", ".nojekyll"));
             fs.copyFileSync("public/og-image.png", path.join("_site", "og-image.png"));
-            console.log("Built _site with target URL:", targetUrl);
+            console.log("Built _site with target URL:", targetUrl, "and pages URL:", pagesUrl);
           '
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
