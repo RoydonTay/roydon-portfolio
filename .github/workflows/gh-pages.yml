@@ -7,6 +7,7 @@ on:
     paths:
       - "github-pages/**"
       - "public/og-image.png"
+      - "public/googled98d085521040db1.html"
       - "wrangler.jsonc"
       - "src/app/layout.tsx"
       - ".github/workflows/gh-pages.yml"
@@ -69,6 +70,7 @@ jobs:
             fs.writeFileSync(path.join("_site", "index.html"), html);
             fs.copyFileSync("github-pages/.nojekyll", path.join("_site", ".nojekyll"));
             fs.copyFileSync("public/og-image.png", path.join("_site", "og-image.png"));
+            fs.copyFileSync("public/googled98d085521040db1.html", path.join("_site", "googled98d085521040db1.html"));
             console.log("Built _site with target URL:", targetUrl, "and pages URL:", pagesUrl);
           '
 
