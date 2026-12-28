@@ -33,9 +33,10 @@ export const metadata: Metadata = {
       "Projects, technical writeups, reflections, and applied AI/ML research by Roydon Tay.",
     images: [
       {
-        url: "/og-image.png?v=2",
+        url: "/og-image.png?v=3",
         width: 2400,
-        height: 1260,
+        height: 1254,
+        type: "image/png",
         alt: "Roydon Tay — Projects & Publications, Writing, and Experience",
       },
     ],
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     title: "Roydon Tay",
     description:
       "Projects, technical writeups, reflections, and applied AI/ML research by Roydon Tay.",
-    images: ["/og-image.png?v=2"],
+    images: ["/og-image.png?v=3"],
   },
 };
 
