@@ -2,7 +2,8 @@ export const experiences = [
   {
     company: "DSO",
     role: "AI Researcher Intern",
-    period: "May 2026 - Aug 2026",
+    period: "May–Aug 2026",
+    oneLiner: "Self-evolving meta-agent framework and ablation studies across benchmarks.",
     bullets: [
       "Designed a self-evolving meta-agent framework boosting benchmark performance, with research submitted to and accepted by the NeurIPS Meta-Agents workshop (non-archival, peer-reviewed).",
       "Engineered experiment code and executed ablation studies across public datasets to quantify agentic framework components.",
@@ -12,7 +13,8 @@ export const experiences = [
   {
     company: "Shopee",
     role: "Algorithm Engineer Intern",
-    period: "Jan 2026 - May 2026",
+    period: "Jan–May 2026",
+    oneLiner: "Intent ranking (A/B gains) and RQ-VAE experiments.",
     bullets: [
       "Iterated upon neural network architectures from research papers for chatbot intent recommendation, deploying models with measurable gains in online A/B tests.",
       "Experimented with RQ-VAE models to generate discrete semantic IDs from dense embeddings for production model integration.",
@@ -23,7 +25,8 @@ export const experiences = [
   {
     company: "Synapxe",
     role: "AI Engineer Intern",
-    period: "Dec 2024 - Jul 2025",
+    period: "Dec 2024–Jul 2025",
+    oneLiner: "HealthHub RAG, vaccination booking agent, and LLM evals.",
     bullets: [
       "Developed the HealthHub AI chatbot using RAG architecture to provide accurate, multilingual health inquiry assistance.",
       "Spearheaded the design and deployment of an agentic chatbot for vaccination eligibility checking and appointment booking, showcased at AI Accelerate 2025 Conference.",
@@ -34,7 +37,8 @@ export const experiences = [
   {
     company: "PSA BDP",
     role: "Data Science Intern",
-    period: "May 2024 - Aug 2024",
+    period: "May–Aug 2024",
+    oneLiner: "HTS vector-retrieval and reranker search tool, and LLM data validation.",
     bullets: [
       "Developed a text vector similarity retrieval and reranker search tool for Harmonized Tariff System (HTS) classification.",
       "Identified roadblocks affecting classification accuracy and designed an LLM-powered data validation flow to improve input consistency and prediction recall.",

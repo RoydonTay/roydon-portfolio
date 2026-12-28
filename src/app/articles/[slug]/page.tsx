@@ -7,10 +7,12 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Navbar from "../../../components/Navbar.jsx";
 import Footer from "../../../components/Footer.jsx";
+import { ArrowLeft } from "../../../components/Icons.jsx";
 import ArticleTableOfContents from "../../../components/ArticleTableOfContents";
 import ArticleTypeTuner from "../../../components/ArticleTypeTuner";
 import { formatArticleDate, getPostBySlug } from "../../../lib/notion";
 import { createSlugger, extractMarkdownHeadings } from "../../../lib/markdownHeadings";
+import { getSiteUrl } from "../../../lib/site";
 
 function extractNodeText(node: ReactNode): string {
   if (typeof node === "string" || typeof node === "number") {
@@ -52,6 +54,7 @@ export async function generateMetadata({
       title: post.title,
       description: post.summary || `Read "${post.title}" by Roydon Tay Kaiying.`,
       publishedTime: post.date || undefined,
+      modifiedTime: post.lastEditedTime || post.date || undefined,
       tags: post.tags.length > 0 ? post.tags : undefined,
       images: post.coverImage ? [{ url: post.coverImage, alt: post.title }] : undefined,
     },
@@ -70,11 +73,40 @@ export default async function ArticleDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const [siteUrl, post] = await Promise.all([getSiteUrl(), getPostBySlug(slug)]);
 
   if (!post) {
     notFound();
   }
+
+  const articleUrl = `${siteUrl}/articles/${encodeURIComponent(post.slug)}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.summary || `Read "${post.title}" by Roydon Tay Kaiying.`,
+    url: articleUrl,
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": articleUrl,
+    },
+    ...(post.date ? { datePublished: post.date } : {}),
+    ...(post.lastEditedTime || post.date
+      ? { dateModified: post.lastEditedTime || post.date }
+      : {}),
+    ...(post.coverImage ? { image: [post.coverImage] } : {}),
+    ...(post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
+    author: {
+      "@type": "Person",
+      name: "Roydon Tay Kaiying",
+      url: siteUrl,
+    },
+    publisher: {
+      "@type": "Person",
+      name: "Roydon Tay Kaiying",
+      url: siteUrl,
+    },
+  };
 
   const headings = extractMarkdownHeadings(post.content);
   const slugify = createSlugger();
@@ -92,14 +124,19 @@ export default async function ArticleDetailPage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Navbar />
-      <main id="main-content" className="section">
-        <article className="container article-detail">
-          <div className="article-detail__nav">
-            <Link href="/articles" className="pill articles-back-link">
-              ← all articles
-            </Link>
-          </div>
+      <main id="main-content" className="page-main">
+        <article className={`container${headings.length > 0 ? " container--reading" : ""}`}>
+          <Link href="/articles" className="page-back">
+            <ArrowLeft />
+            <span>All writing</span>
+          </Link>
 
           <header className="article-detail__header">
             <h1 className="article-detail__title">{post.title}</h1>
@@ -110,10 +147,10 @@ export default async function ArticleDetailPage({
               <span>{post.readingTime}</span>
             </div>
 
-            {post.summary && <p className="lead article-detail__summary">{post.summary}</p>}
+            {post.summary && <p className="article-detail__summary">{post.summary}</p>}
 
             {post.tags.length > 0 && (
-              <ul className="tag-list article-detail__tags" aria-label="Article tags">
+              <ul className="article-tags" aria-label="Article tags">
                 {post.tags.map((tag) => (
                   <li key={tag}>{tag}</li>
                 ))}

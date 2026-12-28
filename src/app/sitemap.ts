@@ -1,31 +1,45 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "../lib/notion";
+import { getSiteUrl } from "../lib/site";
 
 export const dynamic = "force-dynamic";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://roydon-portfolio.roydontay21.workers.dev"
-  ).trim();
-  const posts = await getPublishedPosts();
+function parseValidDate(value?: string): Date | undefined {
+  if (!value) return undefined;
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+}
 
-  const articleEntries: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${siteUrl}/articles/${post.slug}`,
-    lastModified: post.date ? new Date(post.date) : new Date(),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [siteUrl, posts] = await Promise.all([getSiteUrl(), getPublishedPosts()]);
+
+  let latestModified: Date | undefined;
+
+  const articleEntries: MetadataRoute.Sitemap = posts.map((post) => {
+    const lastModified = parseValidDate(post.lastEditedTime) ?? parseValidDate(post.date);
+
+    if (lastModified && (!latestModified || lastModified > latestModified)) {
+      latestModified = lastModified;
+    }
+
+    return {
+      url: `${siteUrl}/articles/${encodeURIComponent(post.slug)}`,
+      ...(lastModified ? { lastModified } : {}),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    };
+  });
 
   return [
     {
       url: siteUrl,
-      lastModified: new Date(),
+      ...(latestModified ? { lastModified: latestModified } : {}),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
       url: `${siteUrl}/articles`,
-      lastModified: new Date(),
+      ...(latestModified ? { lastModified: latestModified } : {}),
       changeFrequency: "daily",
       priority: 0.9,
     },

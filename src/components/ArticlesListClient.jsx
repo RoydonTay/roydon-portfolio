@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { ArrowRight } from "./Icons.jsx";
 
 function formatDisplayDate(dateStr) {
   if (!dateStr) return "";
@@ -35,31 +36,35 @@ export default function ArticlesListClient({ posts }) {
 
   if (!posts || posts.length === 0) {
     return (
-      <div className="articles-empty">
-        <p className="lead">
-          No published articles yet. Publish an entry in your Notion database to see it here.
-        </p>
-      </div>
+      <p className="index-empty">
+        Long-form project writeups and reflection notes will appear here as they are published. In
+        the meantime, see{" "}
+        <Link href="/#projects">Projects &amp; Publications</Link> or browse recent code on{" "}
+        <a href="https://github.com/RoydonTay" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        .
+      </p>
     );
   }
 
   return (
     <>
       {allTags.length > 0 && (
-        <div className="tag-filter-bar" role="group" aria-label="Filter articles by tag">
+        <div className="filter-bar" role="group" aria-label="Filter articles by tag">
           <button
             type="button"
-            className={`pill tag-filter-btn ${selectedTag === "all" ? "is-active" : ""}`.trim()}
+            className={`filter-chip ${selectedTag === "all" ? "is-active" : ""}`.trim()}
             aria-pressed={selectedTag === "all"}
             onClick={() => setSelectedTag("all")}
           >
-            all ({posts.length})
+            All ({posts.length})
           </button>
           {allTags.map((tag) => (
             <button
               key={tag}
               type="button"
-              className={`pill tag-filter-btn ${selectedTag === tag ? "is-active" : ""}`.trim()}
+              className={`filter-chip ${selectedTag === tag ? "is-active" : ""}`.trim()}
               aria-pressed={selectedTag === tag}
               onClick={() => setSelectedTag(tag)}
             >
@@ -69,40 +74,35 @@ export default function ArticlesListClient({ posts }) {
         </div>
       )}
 
-      <div className="articles-grid">
+      <ul className="index-list">
         {filteredPosts.map((post) => (
-          <article key={post.id} className="article-card article-card--grid">
-            <Link href={`/articles/${post.slug}`} className="article-card__link">
-              {post.coverImage && (
-                <div className="article-card__media">
-                  <img
-                    src={post.coverImage}
-                    alt={post.title}
-                    loading="lazy"
-                    className="article-card__img"
-                  />
+          <li key={post.id} className="index-item">
+            <Link href={`/articles/${post.slug}`} className="index-row">
+              <div className="index-row__main">
+                <div className="index-row__heading">
+                  <span className="index-row__title">{post.title}</span>
                 </div>
-              )}
-              <div className="article-card__body">
-                {post.date && (
-                  <time className="article-card__date" dateTime={post.date}>
-                    {formatDisplayDate(post.date)}
-                  </time>
-                )}
-                <h2 className="article-card__title">{post.title}</h2>
-                {post.summary && <p className="article-card__summary">{post.summary}</p>}
+                {post.summary && <p className="index-row__summary">{post.summary}</p>}
                 {post.tags && post.tags.length > 0 && (
-                  <ul className="tag-list article-card__tags" aria-label="Article tags">
+                  <ul className="index-row__tags" aria-label="Article tags">
                     {post.tags.map((tag) => (
                       <li key={tag}>{tag}</li>
                     ))}
                   </ul>
                 )}
               </div>
+              <div className="index-row__aside">
+                {post.date && (
+                  <time className="index-row__date" dateTime={post.date}>
+                    {formatDisplayDate(post.date)}
+                  </time>
+                )}
+                <ArrowRight />
+              </div>
             </Link>
-          </article>
+          </li>
         ))}
-      </div>
+      </ul>
     </>
   );
 }

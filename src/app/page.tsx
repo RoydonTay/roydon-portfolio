@@ -1,10 +1,9 @@
 import Navbar from "../components/Navbar.jsx";
 import Hero from "../components/Hero.jsx";
-import About from "../components/About.jsx";
-import ArticlesSection from "../components/ArticlesSection.jsx";
+import ProjectsAndPublicationsSection from "../components/ProjectsAndPublicationsSection.jsx";
+import WritingSection from "../components/WritingSection.jsx";
 import ExperienceSection from "../components/ExperienceSection.jsx";
-import ProjectsSection from "../components/ProjectsSection.jsx";
-import SkillsSection from "../components/SkillsSection.jsx";
+import EducationSection from "../components/EducationSection.jsx";
 import Footer from "../components/Footer.jsx";
 import { getPublishedPosts } from "../lib/notion";
 
@@ -16,13 +15,14 @@ export default async function HomePage() {
   return (
     <>
       <Navbar />
-      <main id="main-content">
-        <Hero />
-        <About />
-        <ArticlesSection posts={posts} />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
+      <main id="main-content" className="home-main">
+        <div className="container">
+          <Hero />
+          <ProjectsAndPublicationsSection />
+          <WritingSection posts={posts} />
+          <ExperienceSection />
+          <EducationSection />
+        </div>
       </main>
       <Footer />
     </>

@@ -1,28 +1,41 @@
 import { experiences } from "../content/experiences.js";
-import ExperienceCard from "./ExperienceCard.jsx";
-import Reveal from "./Reveal.jsx";
 
 export default function ExperienceSection() {
   return (
-    <section className="section" id="experience" aria-labelledby="experience-title">
-      <div className="container">
-        <div className="section-head section-head--split">
-          <h2 id="experience-title">Four internships: DSO, Shopee, Synapxe, PSA.</h2>
-          <p className="lead">
-            Four industry and research terms spanning meta-agents, recommender ranking, healthcare
-            RAG, and logistics retrieval.
-          </p>
-        </div>
-        <div className="experience-rows">
-          {experiences.map((experience, index) => (
-            <Reveal key={`${experience.company}-${experience.role}`} delay={index * 80} className="keep-motion">
-              <ExperienceCard
-                experience={experience}
-              />
-            </Reveal>
-          ))}
-        </div>
+    <section className="home-section" id="experience" aria-labelledby="experience-title">
+      <div className="home-section__head">
+        <h2 className="home-section__title" id="experience-title">
+          Experience
+        </h2>
       </div>
+      <ul className="liner-list">
+        {experiences.map((experience) => (
+          <li className="liner-row" key={`${experience.company}-${experience.role}`}>
+            <p className="liner-row__body">
+              <span className="liner-row__org">{experience.company}</span>
+              <span className="liner-row__sep" aria-hidden="true">
+                ·
+              </span>
+              <span className="liner-row__role">{experience.role}:</span>{" "}
+              {experience.oneLiner}
+              {experience.paperLink ? (
+                <>
+                  <a
+                    className="liner-row__link"
+                    href={experience.paperLink.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {experience.paperLink.label}
+                  </a>
+                  {experience.paperLink.suffix}
+                </>
+              ) : null}
+            </p>
+            <time className="liner-row__period">{experience.period}</time>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

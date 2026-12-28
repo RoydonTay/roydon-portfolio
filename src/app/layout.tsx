@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { getStaticSiteUrl } from "../lib/site";
 import "../styles/globals.css";
 
-const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://roydon-portfolio.roydontay21.workers.dev"
-).trim();
+const siteUrl = getStaticSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -13,7 +12,12 @@ export const metadata: Metadata = {
     template: "%s | Roydon Tay Kaiying",
   },
   description:
-    "Personal portfolio and technical articles by Roydon Tay Kaiying, Data Science and Analytics undergraduate at the National University of Singapore.",
+    "Projects, technical writeups, reflection articles, and AI/ML research by Roydon Tay Kaiying, Data Science and Computer Science undergraduate at NUS.",
+  alternates: {
+    types: {
+      "application/atom+xml": [{ url: "/feed.xml", title: "Roydon Tay Kaiying — Writing" }],
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -21,13 +25,13 @@ export const metadata: Metadata = {
     siteName: "Roydon Tay Kaiying",
     title: "Roydon Tay Kaiying",
     description:
-      "NUS Data Science undergraduate shipping agent systems, machine learning models, and technical writing.",
+      "Projects, technical writeups, reflections, and applied AI/ML research by Roydon Tay Kaiying.",
     images: [
       {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Roydon Tay Kaiying — Portfolio",
+        url: "/og-image.png?v=2",
+        width: 2400,
+        height: 1260,
+        alt: "Roydon Tay Kaiying — Projects & Publications, Writing, and Experience",
       },
     ],
   },
@@ -35,8 +39,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Roydon Tay Kaiying",
     description:
-      "NUS Data Science undergraduate shipping agent systems, machine learning models, and technical writing.",
-    images: ["/og-image.png"],
+      "Projects, technical writeups, reflections, and applied AI/ML research by Roydon Tay Kaiying.",
+    images: ["/og-image.png?v=2"],
   },
 };
 
@@ -62,7 +66,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500&family=Onest:wght@400&display=swap"
+          href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
           rel="stylesheet"
         />
         <Script id="theme-init" strategy="beforeInteractive">

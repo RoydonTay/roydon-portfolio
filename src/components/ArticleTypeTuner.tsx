@@ -6,6 +6,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { CloseIcon } from "./Icons.jsx";
 
 type ElementKey = "h1" | "h2" | "h3" | "h4" | "text";
 
@@ -20,24 +21,24 @@ interface ElementConfig {
 }
 
 const ELEMENT_CONFIGS: ElementConfig[] = [
-  { key: "h1", label: "Header 1", cssVar: "--prose-h1-size", defaultRem: 2.25, minRem: 1.5, maxRem: 4.0, stepRem: 0.05 },
-  { key: "h2", label: "Header 2", cssVar: "--prose-h2-size", defaultRem: 1.75, minRem: 1.25, maxRem: 3.0, stepRem: 0.05 },
-  { key: "h3", label: "Header 3", cssVar: "--prose-h3-size", defaultRem: 1.375, minRem: 1.0, maxRem: 2.5, stepRem: 0.05 },
-  { key: "h4", label: "Header 4", cssVar: "--prose-h4-size", defaultRem: 1.125, minRem: 0.875, maxRem: 2.0, stepRem: 0.025 },
-  { key: "text", label: "Text", cssVar: "--prose-text-size", defaultRem: 1.0625, minRem: 0.875, maxRem: 1.5, stepRem: 0.025 },
+  { key: "h1", label: "Header 1", cssVar: "--prose-h1-size", defaultRem: 1.85, minRem: 1.35, maxRem: 3.25, stepRem: 0.05 },
+  { key: "h2", label: "Header 2", cssVar: "--prose-h2-size", defaultRem: 1.45, minRem: 1.15, maxRem: 2.5, stepRem: 0.05 },
+  { key: "h3", label: "Header 3", cssVar: "--prose-h3-size", defaultRem: 1.15, minRem: 1.0, maxRem: 2.0, stepRem: 0.05 },
+  { key: "h4", label: "Header 4", cssVar: "--prose-h4-size", defaultRem: 1.0, minRem: 0.875, maxRem: 1.75, stepRem: 0.025 },
+  { key: "text", label: "Text", cssVar: "--prose-text-size", defaultRem: 1.0, minRem: 0.875, maxRem: 1.35, stepRem: 0.025 },
 ];
 
 type TunerState = Record<ElementKey, { enabled: boolean; value: number }>;
 
-const STORAGE_KEY = "article-type-tuner-v1";
+const STORAGE_KEY = "article-type-tuner-v2";
 
 function getDefaultState(): TunerState {
   return {
-    h1: { enabled: true, value: 2.25 },
-    h2: { enabled: true, value: 1.75 },
-    h3: { enabled: true, value: 1.375 },
-    h4: { enabled: true, value: 1.125 },
-    text: { enabled: true, value: 1.0625 },
+    h1: { enabled: true, value: 1.85 },
+    h2: { enabled: true, value: 1.45 },
+    h3: { enabled: true, value: 1.15 },
+    h4: { enabled: true, value: 1.0 },
+    text: { enabled: true, value: 1.0 },
   };
 }
 
@@ -153,7 +154,7 @@ export default function ArticleTypeTuner() {
                 aria-label="Close typography tuner"
                 onClick={() => setOpen(false)}
               >
-                ×
+                <CloseIcon />
               </button>
             </div>
           </div>
@@ -200,7 +201,7 @@ export default function ArticleTypeTuner() {
 
       <button
         type="button"
-        className="pill type-tuner__trigger"
+        className="type-tuner__trigger"
         aria-expanded={open}
         aria-controls="type-tuner-panel"
         onClick={() => setOpen((v) => !v)}

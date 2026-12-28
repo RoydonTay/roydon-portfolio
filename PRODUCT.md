@@ -8,52 +8,62 @@ web
 
 ## Users
 
-- Primary visitors (inferred from repository copy; priority order unconfirmed): prospective employers, technical recruiters, engineering hiring managers, and research collaborators evaluating Roydon Tay Kaiying for AI/ML Engineering, Data Science, or Applied AI Research roles.
-- Visitor job: quickly verify hands-on engineering and research depth across past roles and projects, inspect technical skills, download his resume, and initiate contact.
+- Primary visitors: prospective employers, technical recruiters, engineering hiring managers, research collaborators, and builders exploring Roydon Tay Kaiying's projects, writeups, reflections, and research.
+- Visitor job: catch Roydon's core focus, projects, technical writeups, reflection articles, research paper, and concise experience/education track record at a glance, then jump directly to a writeup, paper, GitHub repository, or LinkedIn profile.
 
 ## Product Purpose
 
-Personal portfolio website for Roydon Tay Kaiying (Data Science and Analytics undergraduate with a minor in Computer Science at the National University of Singapore) hosted at `RoydonTay.github.io`. It presents his professional experience, applied AI/ML projects, and technical stack, and provides direct pathways to download `resume.pdf` or connect via email, LinkedIn, and GitHub.
+Focused personal project showcase and technical writing website for Roydon Tay Kaiying (Data Science and Analytics undergraduate with a minor in Computer Science at the National University of Singapore). It serves as a quiet, scannable hub connecting visitors to his projects and publications, Notion-backed project writeups and reflection articles, concise one-line summaries of his internships and NUS education, and direct profile links to LinkedIn and GitHub. Unlinked project entries, a dedicated skills matrix, resume download, and direct email contact are intentionally omitted.
 
 ## Positioning
 
-"Practical AI builder with a research habit" (confirmed) — bridging production ML and recommender engineering (online A/B-tested ranking models, RQ-VAE semantic IDs, multilingual RAG, and deployed agentic chatbots) with applied LLM and agent research (self-evolution loops, ablation studies, and academic paper co-authorship).
+"Practical AI builder with a research habit" (confirmed) — bridging production ML and recommender engineering (online A/B-tested ranking models, RQ-VAE semantic IDs, multilingual RAG, and deployed agentic chatbots) with applied LLM and agent research (self-evolving meta-agent frameworks, ablation studies, and technical essays).
 
 ## Operating Context
 
-Static single-page React + Vite web application built to `dist/` (`base: "./"`) and deployed to GitHub Pages via `.github/workflows/deploy.yml`. Visitors navigate across five sections (`Hero`, `About`, `Experience`, `Projects`, `Skills`), toggle between light and dark color schemes (persisted in `localStorage`), download `public/resume.pdf`, or follow external contact/profile links.
+Dynamic Next.js 15 App Router web application (`React 19`) deployed to Cloudflare Workers via `@opennextjs/cloudflare` (`wrangler.jsonc`, default URL `https://roydon-portfolio.roydontay21.workers.dev`), with a GitHub Pages redirect workflow in `.github/workflows/gh-pages.yml`. On the home route (`src/app/page.tsx`), visitors get a focused single-column view with a compact intro (portrait, concise bio, LinkedIn, GitHub), a `Projects & Publications` section (`src/content/publications.js` plus linked entries in `src/content/projects.js`), a separate `Writing` section driven by Notion-backed project writeups and reflection articles, one-line internship entries, and a one-line NUS education section. Visitors can toggle between light and dark color schemes (persisted in `localStorage`), browse and filter all writing on `/articles`, read full posts on `/articles/[slug]`, subscribe via `/feed.xml`, or follow external profile links (LinkedIn, GitHub).
 
 ## Capabilities and Constraints
 
-- **Confirmed implementation structure:** Single-page layout (`Navbar` with `ThemeToggle`, `Hero`, `About`, `ExperienceSection`, `ProjectsSection`, `SkillsSection`, `Footer`) backed by structured content modules in `src/content/` (`experiences.js`, `projects.js`, `skills.js`).
-- **Technical constraints:** Client-side static hosting on GitHub Pages (`public/.nojekyll`); no backend runtime or database.
-- **Open / undecided product facts (unconfirmed during init):**
-  - Primary audience priority (full-time AI/ML industry hiring vs. research lab/academic evaluation vs. general networking).
-  - Status of `src/assets/image.jpeg` (currently referenced as `headshotPlaceholder` with alt text `"Placeholder headshot for Roydon Tay"` in `src/components/Hero.jsx`).
-  - Whether empty `github` and `demo` URLs in `src/content/projects.js` and the unlinked CIKM 2026 `AuGR` submission in `src/content/experiences.js` will receive public links later or stay unlinked.
-  - Whether existing light/dark theme support and current section structure/copy are binding commitments for future work.
+- **Confirmed implementation structure:**
+  - Home page (`src/app/page.tsx`, `force-dynamic`): `Navbar` (concise links to `#projects`, `#writing` / `/articles`, `#experience`, plus `ThemeToggle`), compact `Hero` intro (small portrait, concise bio, GitHub/LinkedIn links), `ProjectsAndPublicationsSection` (`src/content/publications.js` + any linked entries in `src/content/projects.js`), `WritingSection` (all published Notion posts from `getPublishedPosts()` with tag filtering and `/articles` link), `ExperienceSection` (one-line summaries backed by `src/content/experiences.js`), `EducationSection` (one-line NUS degree & GPA), and quiet `Footer`. Unlinked entries in `src/content/projects.js`, skills tables, resume downloads, and direct email links are omitted.
+  - Articles & discovery routes: `/articles` index (`ArticlesListClient`), `/articles/[slug]` detail view (Notion-to-Markdown via `notion-to-md` + `react-markdown`/`remark-gfm`, reading-time estimate, `ArticleTableOfContents`, and `BlogPosting` JSON-LD), Atom feed (`/feed.xml`), dynamic `sitemap.xml`, `robots.txt`, IndexNow key (`/indexnow-key.txt`), and HiDPI Open Graph / Twitter social preview metadata (`public/og-image.png`, `2400×1260`, wired in `src/app/layout.tsx` with `?v=2` cache-busting for LinkedIn).
+- **Technical constraints:**
+  - Hosted on Cloudflare Workers (`nodejs_compat`, `@opennextjs/cloudflare`); `next.config.mjs` sets `images: { unoptimized: true }`.
+  - Article routes query Notion at request time using `NOTION_API_KEY` and `NOTION_DATABASE_ID` (resolved from `process.env` or Cloudflare Worker env) and fall back cleanly to an empty state when Notion credentials are missing or unavailable.
+- **Confirmed product decisions:**
+  - Focused, quieter, smaller-scale design allowing visitors to grasp the main points in a glimpse rather than full-viewport cards.
+  - `Projects & Publications` is the sole home for individual publications (currently the NeurIPS 2026 Meta-Agents workshop paper) and linked projects added to `src/content/projects.js`; unlinked static projects stay omitted. Do not repeat individual publications across the intro, experience one-liners, footer, or Open Graph image (`public/og-image.png`).
+  - `Writing` is a separate section driven by all published Notion posts (project writeups, essays, and reflections).
+  - Experience entries are presented as one-liners; NUS education/GPA sits in a separate compact one-liner section; About prose is folded into the compact intro.
+  - Light and dark color schemes are supported across all routes (`/`, `/articles`, `/articles/[slug]`).
+- **Open / undecided product facts (unconfirmed):**
+  - Removal timing for the temporary `ArticleTypeTuner` helper mounted on `src/app/articles/[slug]/page.tsx`.
 
 ## Brand Commitments
 
-- **Identity:** Roydon Tay Kaiying (`RT` mark / `Roydon Tay` in `Navbar`, `Roydon Tay Kaiying` in `<title>` and `Footer`).
+- **Identity:** Roydon Tay Kaiying (`rt` mark / `roydon tay` in `Navbar`, `Roydon Tay Kaiying` in `<title>` and `Footer`).
+- **Contact channels:** LinkedIn (`https://www.linkedin.com/in/roydon-tay/`) and GitHub (`https://github.com/RoydonTay`).
 - **Voice:** Direct, concise, technically specific engineering and research prose without marketing fluff.
 
 ## Evidence on Hand
 
-- `public/resume.pdf` — downloadable resume linked from the Hero CTA.
-- `src/content/experiences.js` — four internships:
-  - **DSO** (AI Researcher Intern, May 2026 – Present): unified framework for LLM self-evolution loops in agentic harness engineering, experimental pipelines, and ablation studies.
-  - **Shopee** (Algorithm Engineer Intern, Jan 2026 – May 2026): recommendation architectures for customer service chatbot with online A/B test gains, RQ-VAE discrete semantic IDs, and CIKM 2026 Applied Research Track submission co-authorship on `AuGR`.
-  - **Synapxe** (AI Engineer Intern, Dec 2024 – Jul 2025): HealthHub AI multilingual RAG chatbot, vaccination eligibility & appointment booking agentic chatbot (showcased at AI Accelerate 2025), and automated evaluation/trace observability pipelines.
-  - **PSA BDP** (Data Science Intern, May 2024 – Aug 2024): Harmonized Tariff System text-vector retrieval + reranker search tool and LLM data validation workflow.
-- `src/content/projects.js` — three entries: *MediLite* (SFT + GRPO medical chatbot), *Computer Vision for Liquid Volume Estimation* (`0.91` R-squared in evaluation), and *NUS Statistics and Data Science Society - Workshops Executive*.
-- `src/content/skills.js` — categorized skills across `Programming / Data`, `Machine Learning / AI`, and `Tools`.
-- `src/assets/image.jpeg` — portrait image currently labeled as placeholder headshot in `src/components/Hero.jsx`.
-- **Absences not to fabricate:** `src/content/projects.js` has empty `github` and `demo` URLs (`""`), no paper URL exists for the CIKM 2026 `AuGR` submission, and no client testimonials or additional metrics exist in the repository. Future work must not invent links, quotes, or unverified claims.
+- `src/content/publications.js` — NeurIPS 2026 Meta-Agents Workshop paper (`https://neurips.cc/virtual/2026/loc/sydney/169856`, non-archival, peer-reviewed; scoped strictly to the `Projects & Publications` section).
+- `src/components/Hero.jsx` & `src/components/EducationSection.jsx` — NUS B.Sc. in Data Science and Analytics, Minor in Computer Science (Aug 2023 to Present, GPA `4.58 / 5.00`), and concise AI/ML & agentic systems bio.
+- `src/lib/notion.ts` — live Notion database integration sourcing published project writeups, technical articles, and reflections (`Title`, `Slug`, `Date`, `Summary`, `Tags`, `Cover`, and Markdown content).
+- `src/content/experiences.js` — four internships (summarized as one-liners on the home page):
+  - **DSO** (AI Researcher Intern, May 2026 – Aug 2026): self-evolving meta-agent framework boosting benchmark performance, experiment engineering, and ablation studies across public datasets.
+  - **Shopee** (Algorithm Engineer Intern, Jan 2026 – May 2026): neural network architectures from research papers for chatbot intent recommendation with measurable online A/B test gains, RQ-VAE discrete semantic IDs from dense embeddings, and live traffic data analysis.
+  - **Synapxe** (AI Engineer Intern, Dec 2024 – Jul 2025): HealthHub AI multilingual RAG chatbot, vaccination eligibility checking & appointment booking agentic chatbot (showcased at AI Accelerate 2025 Conference), and automated evaluation pipelines with trace observability.
+  - **PSA BDP** (Data Science Intern, May 2024 – Aug 2024): Harmonized Tariff System (HTS) text-vector similarity retrieval and reranker search tool, and LLM-powered data validation flow.
+- `src/assets/image.jpeg` — portrait image rendered compactly in `src/components/Hero.jsx` (`alt="Roydon Tay Kaiying"`).
+- `public/og-image.png` — `2400×1260` (2× HiDPI, 1.91:1 aspect ratio) Open Graph and LinkedIn/Twitter social preview card styled in the site's Bound Field Monograph light mineral theme (Cool Mineral Alabaster ground, Deep Slate ink, Mineral Petrol accents, portrait from `src/assets/image.jpeg`, concise AI/ML bio, general focus tags, and site URL — intentionally free of individual paper callouts), declared in `src/app/layout.tsx` (`width: 2400, height: 1260`, `/og-image.png?v=2`).
+- **Absences not to fabricate:** No URLs exist in the repository for the static entries in `src/content/projects.js` (so those unlinked entries are omitted from the showcase), no client testimonials or additional unverified metrics exist in the repository, and skills tables, resume downloads, and direct email addresses are deliberately excluded from the web layout. Future work must not invent links, quotes, contact details, sections, or unverified claims.
 
 ## Product Principles
 
-1. Lead with verifiable engineering and research substance over generic portfolio slogans.
+1. Lead with verifiable engineering, research, and technical writing substance over generic portfolio slogans.
 2. Highlight the connection between applied research rigor and production AI/ML delivery.
-3. Never fabricate project links, paper links, metrics, or testimonials where evidence is absent.
-4. Keep resume download and contact channels (`resume.pdf`, LinkedIn, GitHub, email) effortless to reach.
+3. Never fabricate paper links, metrics, testimonials, or excluded sections where evidence is absent.
+4. Keep external profile channels (LinkedIn, GitHub) effortless to reach.
+5. Keep individual publications (such as the NeurIPS workshop paper) strictly inside `Projects & Publications` — do not repeat them across the intro, experience rows, footer, or Open Graph image.

@@ -83,13 +83,13 @@ export default function ArticleTableOfContents({ headings }: ArticleTableOfConte
   return (
     <aside className="article-toc" aria-label="On this page">
       <div className="article-toc__desktop">
-        <p className="article-toc__label">/ ON THIS PAGE</p>
+        <p className="article-toc__label">Contents</p>
         {tocNav}
       </div>
 
       <details className="article-toc__mobile">
         <summary className="article-toc__mobile-summary">
-          <span>/ ON THIS PAGE</span>
+          <span>Contents</span>
           <span className="article-toc__mobile-count">{headings.length} sections</span>
         </summary>
         {tocNav}

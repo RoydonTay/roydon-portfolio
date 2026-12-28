@@ -5,16 +5,13 @@ import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle.jsx";
 
 const navItems = [
-  { label: "about", href: "#about" },
-  { label: "articles", href: "#articles" },
-  { label: "experience", href: "#experience" },
-  { label: "projects", href: "#projects" },
-  { label: "skills", href: "#skills" },
+  { label: "Projects", href: "#projects", isAnchor: true },
+  { label: "Writing", href: "/articles", homeHref: "#writing", isAnchor: false },
+  { label: "Experience", href: "#experience", isAnchor: true },
 ];
 
 const handleAnchorClick = (event, href) => {
   const target = document.querySelector(href);
-
   if (!target) {
     return;
   }
@@ -31,7 +28,7 @@ export default function Navbar() {
   return (
     <header className="site-header">
       <a className="skip" href="#main-content">
-        skip to content
+        Skip to content
       </a>
       <nav className="navbar container" aria-label="Primary navigation">
         <Link
@@ -42,21 +39,31 @@ export default function Navbar() {
             if (isHome) handleAnchorClick(event, "#top");
           }}
         >
-          <span className="brand-mark" aria-hidden="true">
-            rt
-          </span>
-          <span className="brand-name">roydon tay</span>
+          Roydon Tay
         </Link>
         <div className="nav-actions">
           <ul id="primary-nav-links" className="nav-links">
             {navItems.map((item) => {
-              const resolvedHref = isHome ? item.href : `/${item.href}`;
+              const targetAnchor = isHome && item.homeHref ? item.homeHref : item.href;
+              const useAnchor = item.isAnchor || (isHome && Boolean(item.homeHref));
+              const resolvedHref = useAnchor
+                ? isHome
+                  ? targetAnchor
+                  : `/${item.href}`
+                : item.href;
+              const isCurrent =
+                !item.isAnchor &&
+                (pathname === item.href || pathname.startsWith(`${item.href}/`));
+
               return (
-                <li key={item.href}>
+                <li key={item.label}>
                   <Link
                     href={resolvedHref}
+                    aria-current={isCurrent ? "page" : undefined}
                     onClick={(event) => {
-                      if (isHome) handleAnchorClick(event, item.href);
+                      if (useAnchor && isHome) {
+                        handleAnchorClick(event, targetAnchor);
+                      }
                     }}
                   >
                     {item.label}

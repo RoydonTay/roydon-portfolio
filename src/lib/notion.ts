@@ -7,6 +7,7 @@ export interface ArticleSummary {
   title: string;
   slug: string;
   date: string;
+  lastEditedTime: string;
   summary: string;
   tags: string[];
   coverImage: string | null;
@@ -41,6 +42,7 @@ interface NotionPageProperties {
 
 interface NotionPage {
   id: string;
+  last_edited_time?: string;
   cover?: NotionFileItem | null;
   properties?: NotionPageProperties;
 }
@@ -136,6 +138,7 @@ function mapPageToSummary(page: NotionPage): ArticleSummary {
     title,
     slug,
     date,
+    lastEditedTime: page.last_edited_time ?? "",
     summary,
     tags,
     coverImage: extractCoverImage(page),
@@ -188,18 +191,30 @@ export async function getPublishedPosts(): Promise<ArticleSummary[]> {
 
   try {
     const dataSourceId = await resolveDataSourceId(clients.notion, clients.databaseId);
-    const response = await clients.notion.dataSources.query({
-      data_source_id: dataSourceId,
-      filter: {
-        property: "Published",
-        checkbox: { equals: true },
-      },
-      sorts: [{ property: "Date", direction: "descending" }],
-    });
+    const posts: ArticleSummary[] = [];
+    let cursor: string | undefined;
 
-    return response.results
-      .filter((item): item is NotionPage & { object: "page" } => "properties" in item)
-      .map(mapPageToSummary);
+    do {
+      const response = await clients.notion.dataSources.query({
+        data_source_id: dataSourceId,
+        filter: {
+          property: "Published",
+          checkbox: { equals: true },
+        },
+        sorts: [{ property: "Date", direction: "descending" }],
+        start_cursor: cursor,
+      });
+
+      for (const item of response.results) {
+        if ("properties" in item) {
+          posts.push(mapPageToSummary(item as NotionPage & { object: "page" }));
+        }
+      }
+
+      cursor = response.has_more && response.next_cursor ? response.next_cursor : undefined;
+    } while (cursor);
+
+    return posts;
   } catch (error) {
     console.error("Failed to fetch published posts from Notion:", error);
     return [];
