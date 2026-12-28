@@ -18,7 +18,7 @@ export default function Hero() {
         <figure className="intro__portrait">
           <img
             src={headshotSrc}
-            alt="Roydon Tay Kaiying"
+            alt="Roydon Tay"
             width="400"
             height="400"
             fetchPriority="high"
@@ -26,7 +26,7 @@ export default function Hero() {
           />
         </figure>
         <h1 className="intro__name" id="intro-title">
-          Roydon Tay Kaiying
+          Roydon Tay
         </h1>
         <div className="intro__body">
           <p className="intro__bio">

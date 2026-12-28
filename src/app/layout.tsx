@@ -8,38 +8,43 @@ const siteUrl = getStaticSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Roydon Tay Kaiying",
-    template: "%s | Roydon Tay Kaiying",
+    default: "Roydon Tay",
+    template: "%s | Roydon Tay",
   },
   description:
-    "Projects, technical writeups, reflection articles, and AI/ML research by Roydon Tay Kaiying, Data Science and Computer Science undergraduate at NUS.",
+    "Projects, technical writeups, reflection articles, and AI/ML research by Roydon Tay, Data Science and Computer Science undergraduate at NUS.",
+  icons: {
+    icon: [{ url: "/favicon.jpeg", type: "image/jpeg" }],
+    shortcut: "/favicon.jpeg",
+    apple: "/favicon.jpeg",
+  },
   alternates: {
     types: {
-      "application/atom+xml": [{ url: "/feed.xml", title: "Roydon Tay Kaiying — Writing" }],
+      "application/atom+xml": [{ url: "/feed.xml", title: "Roydon Tay — Writing" }],
     },
   },
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "Roydon Tay Kaiying",
-    title: "Roydon Tay Kaiying",
+    siteName: "Roydon Tay",
+    title: "Roydon Tay",
     description:
-      "Projects, technical writeups, reflections, and applied AI/ML research by Roydon Tay Kaiying.",
+      "Projects, technical writeups, reflections, and applied AI/ML research by Roydon Tay.",
     images: [
       {
         url: "/og-image.png?v=2",
         width: 2400,
         height: 1260,
-        alt: "Roydon Tay Kaiying — Projects & Publications, Writing, and Experience",
+        alt: "Roydon Tay — Projects & Publications, Writing, and Experience",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Roydon Tay Kaiying",
+    title: "Roydon Tay",
     description:
-      "Projects, technical writeups, reflections, and applied AI/ML research by Roydon Tay Kaiying.",
+      "Projects, technical writeups, reflections, and applied AI/ML research by Roydon Tay.",
     images: ["/og-image.png?v=2"],
   },
 };

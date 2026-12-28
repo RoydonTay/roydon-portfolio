@@ -42,7 +42,7 @@ Dynamic Next.js 15 App Router web application (`React 19`) deployed to Cloudflar
 
 ## Brand Commitments
 
-- **Identity:** Roydon Tay Kaiying (`rt` mark / `roydon tay` in `Navbar`, `Roydon Tay Kaiying` in `<title>` and `Footer`).
+- **Identity:** Roydon Tay (`Roydon Tay` in `Navbar`, `<title>`, and `Footer`).
 - **Contact channels:** LinkedIn (`https://www.linkedin.com/in/roydon-tay/`) and GitHub (`https://github.com/RoydonTay`).
 - **Voice:** Direct, concise, technically specific engineering and research prose without marketing fluff.
 
@@ -56,7 +56,7 @@ Dynamic Next.js 15 App Router web application (`React 19`) deployed to Cloudflar
   - **Shopee** (Algorithm Engineer Intern, Jan 2026 – May 2026): neural network architectures from research papers for chatbot intent recommendation with measurable online A/B test gains, RQ-VAE discrete semantic IDs from dense embeddings, and live traffic data analysis.
   - **Synapxe** (AI Engineer Intern, Dec 2024 – Jul 2025): HealthHub AI multilingual RAG chatbot, vaccination eligibility checking & appointment booking agentic chatbot (showcased at AI Accelerate 2025 Conference), and automated evaluation pipelines with trace observability.
   - **PSA BDP** (Data Science Intern, May 2024 – Aug 2024): Harmonized Tariff System (HTS) text-vector similarity retrieval and reranker search tool, and LLM-powered data validation flow.
-- `src/assets/image.jpeg` — portrait image rendered compactly in `src/components/Hero.jsx` (`alt="Roydon Tay Kaiying"`).
+- `src/assets/image.jpeg` — portrait image rendered in `src/components/Hero.jsx` (`alt="Roydon Tay"`).
 - `public/og-image.png` — `2400×1260` (2× HiDPI, 1.91:1 aspect ratio) Open Graph and LinkedIn/Twitter social preview card styled in the site's Bound Field Monograph light mineral theme (Cool Mineral Alabaster ground, Deep Slate ink, Mineral Petrol accents, portrait from `src/assets/image.jpeg`, concise AI/ML bio, general focus tags, and site URL — intentionally free of individual paper callouts), declared in `src/app/layout.tsx` (`width: 2400, height: 1260`, `/og-image.png?v=2`).
 - **Absences not to fabricate:** No URLs exist in the repository for the static entries in `src/content/projects.js` (so those unlinked entries are omitted from the showcase), no client testimonials or additional unverified metrics exist in the repository, and skills tables, resume downloads, and direct email addresses are deliberately excluded from the web layout. Future work must not invent links, quotes, contact details, sections, or unverified claims.
 

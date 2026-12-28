@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Writing",
   description:
-    "Project writeups, technical essays, and reflection articles on agentic systems, machine learning engineering, and applied AI by Roydon Tay Kaiying.",
+    "Project writeups, technical essays, and reflection articles on agentic systems, machine learning engineering, and applied AI by Roydon Tay.",
   alternates: {
     canonical: "/articles",
   },

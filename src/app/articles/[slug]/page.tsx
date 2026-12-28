@@ -45,14 +45,14 @@ export async function generateMetadata({
 
   return {
     title: post.title,
-    description: post.summary || `Read "${post.title}" by Roydon Tay Kaiying.`,
+    description: post.summary || `Read "${post.title}" by Roydon Tay.`,
     alternates: {
       canonical: `/articles/${post.slug}`,
     },
     openGraph: {
       type: "article",
       title: post.title,
-      description: post.summary || `Read "${post.title}" by Roydon Tay Kaiying.`,
+      description: post.summary || `Read "${post.title}" by Roydon Tay.`,
       publishedTime: post.date || undefined,
       modifiedTime: post.lastEditedTime || post.date || undefined,
       tags: post.tags.length > 0 ? post.tags : undefined,
@@ -61,7 +61,7 @@ export async function generateMetadata({
     twitter: {
       card: post.coverImage ? "summary_large_image" : "summary",
       title: post.title,
-      description: post.summary || `Read "${post.title}" by Roydon Tay Kaiying.`,
+      description: post.summary || `Read "${post.title}" by Roydon Tay.`,
       images: post.coverImage ? [post.coverImage] : undefined,
     },
   };
@@ -84,7 +84,7 @@ export default async function ArticleDetailPage({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
-    description: post.summary || `Read "${post.title}" by Roydon Tay Kaiying.`,
+    description: post.summary || `Read "${post.title}" by Roydon Tay.`,
     url: articleUrl,
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -98,12 +98,12 @@ export default async function ArticleDetailPage({
     ...(post.tags.length > 0 ? { keywords: post.tags.join(", ") } : {}),
     author: {
       "@type": "Person",
-      name: "Roydon Tay Kaiying",
+      name: "Roydon Tay",
       url: siteUrl,
     },
     publisher: {
       "@type": "Person",
-      name: "Roydon Tay Kaiying",
+      name: "Roydon Tay",
       url: siteUrl,
     },
   };
