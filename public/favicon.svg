@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="10" y1="20" x2="145" y2="145">
+      <stop offset="0%" stop-color="#e2c890" />
+      <stop offset="50%" stop-color="#cba96b" />
+      <stop offset="100%" stop-color="#b18c4d" />
+    </linearGradient>
+    <linearGradient id="silver" gradientUnits="userSpaceOnUse" x1="125" y1="43" x2="75" y2="140">
+      <stop offset="0%" stop-color="#d3e0e8" />
+      <stop offset="55%" stop-color="#bccbd6" />
+      <stop offset="100%" stop-color="#a5b8c6" />
+    </linearGradient>
+  </defs>
+  <path fill="url(#gold)" d="M 2.8 20 L 50 20 A 37.5 37.5 0 0 1 50 95 L 34.5 95 L 34.5 72.5 L 50 72.5 A 14.75 14.75 0 0 0 50 43 L 2.8 43 Z" />
+  <polygon fill="url(#gold)" points="2.8,95.3 26,72.1 26,140 2.8,140" />
+  <polygon fill="url(#silver)" points="43.5,103 69.3,103 91.5,140 65.7,140" />
+  <polygon fill="url(#gold)" points="80.4,20 157.2,20 157.2,43 96.6,43" />
+  <polygon fill="url(#silver)" points="108.8,66.4 132.2,43 132.2,140 108.8,140" />
+</svg>

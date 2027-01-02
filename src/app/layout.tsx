@@ -14,9 +14,8 @@ export const metadata: Metadata = {
   description:
     "Projects, technical writeups, reflection articles, and AI/ML research by Roydon Tay, Data Science and Computer Science undergraduate at NUS.",
   icons: {
-    icon: [{ url: "/favicon.jpeg", type: "image/jpeg" }],
-    shortcut: "/favicon.jpeg",
-    apple: "/favicon.jpeg",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
   },
   alternates: {
     types: {
